@@ -1,0 +1,76 @@
+import java.util.*;
+
+import static java.lang.System.exit;
+
+public class BankingSystem {
+    public static void main(String[] args){
+        System.out.println("Banking System Program");
+        System.out.println(" ");
+        double accBalance;
+        // get correct user's account balance
+        while(true)
+        {
+            try
+            {
+                Scanner input = new Scanner(System.in);
+                System.out.print("Enter your account balance: ");   
+                accBalance = input.nextDouble();
+                break;
+            }
+            catch (Exception e)
+            {
+                System.out.print("Invalid data type.");
+            }
+        }
+        double currentBalance;
+        while(true)
+        {
+            Scanner input1=new Scanner(System.in);
+            System.out.println("Withdrawal(w)  Deposit(d)  Cheque(c) Exit(1)");
+            System.out.print("Enter transaction type(w/d/c/1): ");
+            String tranceLetter=input1.next();
+            if (tranceLetter.equalsIgnoreCase("w"))
+            {
+                System.out.print("how much do yo want to withdrawal: ");
+                double withdrawal=input1.nextDouble();
+                currentBalance=accBalance - withdrawal;
+                accBalance=currentBalance;
+                if (currentBalance<0)
+                {
+                    System.out.println("Overdraft warning!");
+                }
+                System.out.println("***Your account balance is "+currentBalance+"***");
+            }
+            else if(tranceLetter.equalsIgnoreCase("d"))
+            {
+                System.out.print("How much money do you want to deposit: ");
+                double deposit=input1.nextDouble();
+                currentBalance=accBalance+deposit;
+                accBalance=currentBalance;
+                System.out.println("***Your account balance is "+currentBalance+"***");
+            }
+            else if (tranceLetter.equalsIgnoreCase("c"))
+            {
+                if (accBalance<100)
+                {
+                    System.out.println("possible fraud");
+                    System.out.println("***Your account balance is "+accBalance+"***");
+                }
+                System.out.print("How much money do you want give as a cheque: ");
+                double cheque=input1.nextDouble();
+                currentBalance=accBalance-cheque;
+                System.out.println("***Your account balance is "+currentBalance+"***");
+                accBalance=currentBalance;
+            }
+            else if(tranceLetter.equalsIgnoreCase("1"))
+            {
+                return;
+            }
+            else
+            {
+                System.out.println("Something went wrong");
+            }
+        }
+
+    }
+}
